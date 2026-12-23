@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f2942" />
+  <title>MedTrack Pro - BESCORP HEALTH</title>
+  <style>
+    :root {
+      --primary: #0f2942;
+      --primary-light: #1e4268;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --danger: #dc2626;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 20px 16px 24px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .plus-logo {
+      width: 38px;
+      height: 38px;
+      background: #fff;
+      color: var(--primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .role-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+
+    .role-select option {
+      color: #0f172a;
+      background: #fff;
+    }
+
+    .rep-switch {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .rep-btn {
+      flex: 1;
+      padding: 7px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: transparent;
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .rep-btn.active {
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      color: var(--primary);
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .form-group { margin-bottom: 10px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #f8fafc;
+    }
+
+    .row-btns {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #e2e8f0;
+      color: var(--primary);
+    }
+
+    .item {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item small { color: var(--muted); display: block; margin-top: 3px; }
+
+    .del-btn {
+      background: #fee2e2;
+      color: var(--danger);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      height: fit-content;
+    }
+
+    .muted { color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <div class="brand">
+        <div class="plus-logo">+</div>
+        <div>
+          <div style="font-weight:700;font-size:15px;">BESCORP HEALTH</div>
+          <div style="font-size:12px;opacity:.85;">MedTrack Pro</div>
+        </div>
+      </div>
+      <select id="role-select" class="role-select" onchange="onRoleChange()">
+        <option value="manager">مەنەجەر</option>
+        <option value="supervisor">سوپەرڤایزەر</option>
+        <option value="team_leader" selected>تیم لیدەر</option>
+        <option value="rep">مەندووب</option>
+      </select>
+    </div>
+
+    <div id="rep-bar" class="rep-switch" style="display:none;">
+      <button type="button" class="rep-btn active" onclick="setRep('مەندووبی ١', this)">مەندووبی ١</button>
+      <button type="button" class="rep-btn" onclick="setRep('مەندووبی ٢', this)">مەندووبی ٢</button>
+    </div>
+
+    <h1 style="font-size:24px;margin-top:10px;">بەخێربێیت 👋</h1>
+    <p id="role-desc" style="font-size:13px;opacity:.85;margin-top:4px;"></p>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('home', this)">سەرەکی</button>
+      <button class="tab-btn" onclick="switchTab('visits', this)">سەردان و GPS</button>
+      <button class="tab-btn" onclick="switchTab('doctors', this)">دکتۆرەکان</button>
+      <button class="tab-btn" onclick="switchTab('products', this)">پرۆدەکتەکان</button>
+      <button class="tab-btn" onclick="switchTab('stock', this)">ستۆکی دەرمانخانە</button>
+    </div>
+
+    <section id="home" class="section active">
+      <div class="stats">
+        <div class="stat-card"><div class="stat-num" id="s-visits">0</div><div class="stat-label">سەردان</div></div>
+        <div class="stat-card"><div class="stat-num" id="s-gps">0</div><div class="stat-label">بە GPS</div></div>
+        <div class="stat-card"><div class="stat-num" id="s-doctors">0</div><div class="stat-label">دکتۆر</div></div>
+        <div class="stat-card"><div class="stat-num" id="s-stock">0</div><div class="stat-label">تۆماری ستۆک</div></div>
+      </div>
+      <div class="card">
+        <h3>دوایین سەردانەکان</h3>
+        <div id="recent-visits" class="muted">هیشتا هیچ سەردانێک تۆمار نەکراوە.</div>
+      </div>
+    </section>
+
+    <section id="visits" class="section">
+      <div class="card">
+        <h3>تۆمارکردنی سەردانی نوێ</h3>
+        <form id="visit-form">
+          <div class="form-group"><input id="v-doctor" placeholder="ناوی دکتۆر یان کلینیک" required /></div>
+          <div class="form-group"><textarea id="v-note" rows="2" placeholder="تێبینی سەردان" required></textarea></div>
+          <div class="row-btns">
+            <button type="button" class="btn btn-outline" onclick="captureGps()">وەرگرتنی GPS</button>
+          </div>
+          <div id="gps-status" class="muted" style="margin-bottom:10px;">GPS: وەرنەگیراوە</div>
+          <button class="btn btn-primary" type="submit">پاشەکەوتکردنی سەردان</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>لیستی سەردانەکان</h3>
+        <div id="visits-list"></div>
+      </div>
+    </section>
+
+    <section id="doctors" class="section">
+      <div class="card">
+        <h3>زیادکردنی دکتۆر</h3>
+        <form id="doc-form">
+          <div class="form-group"><input id="d-name" placeholder="ناوی دکتۆر" required /></div>
+          <div class="form-group"><input id="d-spec" placeholder="پسپۆڕی / کلینیک" required /></div>
+          <button class="btn btn-primary" type="submit">زیادکردن</button>
+        </form>
+      </div>
+      <div class="card"><h3>دکتۆرەکان</h3><div id="docs-list"></div></div>
+    </section>
+
+    <section id="products" class="section">
+      <div class="card">
+        <h3>زیادکردنی پرۆدەکت</h3>
+        <form id="prod-form">
+          <div class="form-group"><input id="p-name" placeholder="ناوی دەرمان" required /></div>
+          <div class="form-group"><input id="p-exp" type="date" required /></div>
+          <button class="btn btn-primary" type="submit">زیادکردن</button>
+        </form>
+      </div>
+      <div class="card"><h3>پرۆدەکتەکان</h3><div id="prods-list"></div></div>
+    </section>
+
+    <section id="stock" class="section">
+      <div class="card">
+        <h3>تۆماری ستۆکی دەرمانخانە</h3>
+        <form id="stock-form">
+          <div class="form-group"><input id="st-pharm" placeholder="ناوی دەرمانخانە" required /></div>
+          <div class="form-group"><input id="st-prod" placeholder="ناوی دەرمان" required /></div>
+          <div class="form-group"><input id="st-qty" type="number" min="0" placeholder="ژمارەی ماوە" required /></div>
+          <button class="btn btn-primary" type="submit">پاشەکەوت</button>
+        </form>
+      </div>
+      <div class="card"><h3>ستۆکەکان</h3><div id="stock-list"></div></div>
+    </section>
+  </div>
+
+  <script>
+    const state = {
+      role: 'team_leader',
+      repName: 'مەندووبی ١',
+      gps: null,
+      visits: JSON.parse(localStorage.getItem('mt_v') || '[]'),
+      doctors: JSON.parse(localStorage.getItem('mt_d') || '[]'),
+      products: JSON.parse(localStorage.getItem('mt_p') || '[]'),
+      stock: JSON.parse(localStorage.getItem('mt_s') || '[]'),
+    };
+
+    const roleLabels = {
+      manager: 'مەنەجەر',
+      supervisor: 'سوپەرڤایزەر',
+      team_leader: 'تیم لیدەر',
+      rep: 'مەندووب',
+    };
+
+    function save() {
+      localStorage.setItem('mt_v', JSON.stringify(state.visits));
+      localStorage.setItem('mt_d', JSON.stringify(state.doctors));
+      localStorage.setItem('mt_p', JSON.stringify(state.products));
+      localStorage.setItem('mt_s', JSON.stringify(state.stock));
+      render();
+    }
+
+    function onRoleChange() {
+      state.role = document.getElementById('role-select').value;
+      document.getElementById('rep-bar').style.display = state.role === 'rep' ? 'flex' : 'none';
+      render();
+    }
+
+    function setRep(name, btn) {
+      state.repName = name;
+      document.querySelectorAll('.rep-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function captureGps() {
+      const status = document.getElementById('gps-status');
+      if (!navigator.geolocation) {
+        status.textContent = 'GPS لەم وێبگەڕەدا پشتیوانی ناکرێت.';
+        return;
+      }
+      status.textContent = 'GPS وەردەگیرێت...';
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          state.gps = { lat: pos.coords.latitude.toFixed(5), lng: pos.coords.longitude.toFixed(5) };
+          status.textContent = `GPS: ${state.gps.lat}, ${state.gps.lng}`;
+        },
+        () => { status.textContent = 'مۆڵەتی GPS نەدرا یان بەردەست نەبوو.'; }
+      );
+    }
+
+    document.getElementById('visit-form').addEventListener('submit', e => {
+      e.preventDefault();
+      state.visits.unshift({
+        id: Date.now(),
+        author: state.role === 'rep' ? state.repName : roleLabels[state.role],
+        doctor: document.getElementById('v-doctor').value.trim(),
+        note: document.getElementById('v-note').value.trim(),
+        date: new Date().toISOString().split('T')[0],
+        gps: state.gps,
+      });
+      state.gps = null;
+      document.getElementById('gps-status').textContent = 'GPS: وەرنەگیراوە';
+      e.target.reset();
+      save();
+    });
+
+    document.getElementById('doc-form').addEventListener('submit', e => {
+      e.preventDefault();
+      state.doctors.unshift({ id: Date.now(), name: d-name.value.trim(), spec: d-spec.value.trim() });
+      e.target.reset();
+      save();
+    });
+
+    document.getElementById('prod-form').addEventListener('submit', e => {
+      e.preventDefault();
+      state.products.unshift({ id: Date.now(), name: p-name.value.trim(), exp: p-exp.value });
+      e.target.reset();
+      save();
+    });
+
+    document.getElementById('stock-form').addEventListener('submit', e => {
+      e.preventDefault();
+      state.stock.unshift({ id: Date.now(), pharm: st-pharm.value.trim(), prod: st-prod.value.trim(), qty: st-qty.value });
+      e.target.reset();
+      save();
+    });
+
+    function del(key, id) {
+      state[key] = state[key].filter(x => x.id !== id);
+      save();
+    }
+
+    function render() {
+      const canSeeAll = state.role !== 'rep';
+      document.getElementById('role-desc').textContent = canSeeAll
+        ? `دۆخی ${roleLabels[state.role]} — بینینی سەردانی هەموو تیمەکە`
+        : `دۆخی ${state.repName} — تەنها سەردانەکانی خۆت`;
+
+      const visibleVisits = canSeeAll
+        ? state.visits
+        : state.visits.filter(v => v.author === state.repName);
+
+      document.getElementById('s-visits').textContent = visibleVisits.length;
+      document.getElementById('s-gps').textContent = visibleVisits.filter(v => v.gps).length;
+      document.getElementById('s-doctors').textContent = state.doctors.length;
+      document.getElementById('s-stock').textContent = state.stock.length;
+
+      document.getElementById('recent-visits').innerHTML = visibleVisits.length
+        ? visibleVisits.slice(0, 3).map(v => `<div class="item"><div><strong>${v.doctor}</strong><small>${v.author} • ${v.date} • ${v.note}</small></div></div>`).join('')
+        : 'هیشتا هیچ سەردانێک تۆمار نەکراوە.';
+
+      document.getElementById('visits-list').innerHTML = visibleVisits.map(v => `
+        <div class="item">
+          <div>
+            <strong>${v.doctor}</strong>
+            <small>${v.author} • ${v.date}</small>
+            <small>${v.note}</small>
+            ${v.gps ? `<small>GPS: ${v.gps.lat}, ${v.gps.lng}</small>` : ''}
+          </div>
+          <button class="del-btn" onclick="del('visits', ${v.id})">سڕینەوە</button>
+        </div>
+      `).join('');
+
+      document.getElementById('docs-list').innerHTML = state.doctors.map(d => `
+        <div class="item"><div><strong>${d.name}</strong><small>${d.spec}</small></div><button class="del-btn" onclick="del('doctors', ${d.id})">سڕینەوە</button></div>
+      `).join('');
+
+      document.getElementById('prods-list').innerHTML = state.products.map(p => `
+        <div class="item"><div><strong>${p.name}</strong><small>Expire: ${p.exp}</small></div><button class="del-btn" onclick="del('products', ${p.id})">سڕینەوە</button></div>
+      `).join('');
+
+      document.getElementById('stock-list').innerHTML = state.stock.map(s => `
+        <div class="item"><div><strong>${s.pharm}</strong><small>${s.prod} • ماوە: ${s.qty}</small></div><button class="del-btn" onclick="del('stock', ${s.id})">سڕینەوە</button></div>
+      `).join('');
+    }
+
+    render();
+  </script>
+</body>
+</html>
